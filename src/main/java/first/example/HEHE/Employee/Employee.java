@@ -1,6 +1,4 @@
 package first.example.HEHE.Employee;
-
-import first.example.HEHE.Department.Department;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 

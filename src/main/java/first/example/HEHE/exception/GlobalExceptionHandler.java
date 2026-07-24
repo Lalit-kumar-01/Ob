@@ -42,7 +42,21 @@ public class GlobalExceptionHandler {
 
          return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
      }
+     @ExceptionHandler(UserAlreadyExistsException.class)
+     public  ResponseEntity<String> handleUserAlreadyExists(UserAlreadyExistsException ex){
+         return new ResponseEntity<>(ex.getMessage(), HttpStatus.BAD_REQUEST);
+     }
 
+
+     @ExceptionHandler(UserNotFoundException.class)
+     public ResponseEntity<String> handleUserNotFound(UserNotFoundException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.NOT_FOUND);
+     }
+
+     @ExceptionHandler(InvalidCredentialException.class)
+     public ResponseEntity<String> handleInvalidCredentialException(InvalidCredentialException ex){
+        return new ResponseEntity<>(ex.getMessage(),HttpStatus.NOT_FOUND);
+     }
 
 
 }
